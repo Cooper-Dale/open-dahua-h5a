@@ -41,6 +41,9 @@ On modern consumer/IoT Dahua cameras (such as **Dahua `DH-H5A`**, **`DH-F3D-PV`*
 
 See [`docs/PROTOCOL_SPEC.md`](docs/PROTOCOL_SPEC.md) for the full byte-level specification, including the `DH_Superencipherment` Base62 password hash and `0xf6` frame reassembly rules.
 
+> **Have a classic Dahua IPC camera, VTO doorbell, or NVR/XVR with a Port `80`/`443` Web UI?**  
+> Devices that serve the standard HTTP `/cgi-bin/*.cgi` API are best supported by the established [**`rroller/dahua`**](https://github.com/rroller/dahua) Home Assistant integration. Use **Open Dahua (Local NetSDK)** specifically for newer HTTP-less Dahua & Imou cameras that only expose control over TCP Port `37777`.
+
 ---
 
 ## Home Assistant Integration (HACS — Multi-Camera UI Workflow)
