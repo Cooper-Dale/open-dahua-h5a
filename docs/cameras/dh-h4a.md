@@ -95,4 +95,7 @@ The hardware test temporarily enabled all-day detection, received actual motion
 events and restored both full configuration tables exactly. The user also
 confirmed physical automatic tracking while tracking was enabled in DMSS.
 Separate human-event delivery and local control of automatic tracking remain
-unverified; the standard `SmartMotionDetect.SmartTrack` field is absent.
+unverified; the standard `SmartMotionDetect.SmartTrack` field is absent. The
+automatic-tracking switch is therefore unavailable in Home Assistant and the
+client refuses to insert that missing field. Use DMSS to change tracking until
+a working local command has been identified and verified.

@@ -69,6 +69,7 @@ class DahuaH5AClient:
         self._speak_service_supported: bool | None = None
         self._ptz_presets_supported: bool | None = None
         self._device_type: str | None = None
+        self.smart_tracking_supported: bool | None = None
 
     async def __aenter__(self) -> DahuaH5AClient:
         await self.connect()
@@ -84,6 +85,7 @@ class DahuaH5AClient:
         self._speak_service_supported = None
         self._ptz_presets_supported = None
         self._device_type = None
+        self.smart_tracking_supported = None
         return await self.protocol.connect()
 
     async def close(self) -> None:
@@ -213,7 +215,9 @@ class DahuaH5AClient:
         """Fetch the `SmartMotionDetect` configuration dictionary for channel 0."""
         table = await self.get_config("SmartMotionDetect")
         if isinstance(table, list) and table and isinstance(table[0], dict):
+            self.smart_tracking_supported = "SmartTrack" in table[0]
             return table[0]
+        self.smart_tracking_supported = False
         return {}
 
     async def set_smart_motion(
@@ -231,6 +235,8 @@ class DahuaH5AClient:
             raise DahuaH5AError("SmartMotionDetect table is empty or unavailable")
 
         cfg = table[0]
+        if smart_track is not None and "SmartTrack" not in cfg:
+            raise DahuaH5AError("Camera does not expose local SmartTrack control")
         if enabled is not None:
             cfg["Enable"] = bool(enabled)
         obj_types = cfg.setdefault("ObjectTypes", {})

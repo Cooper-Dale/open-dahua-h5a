@@ -333,6 +333,19 @@ def add_detection_schedule(fake: FakeProtocol) -> None:
 
 
 @pytest.mark.asyncio
+async def test_absent_tracking_field_is_unavailable_and_never_written(camera_api: Any) -> None:
+    client, fake = make_client(camera_api)
+    del fake.configs["SmartMotionDetect"][0]["SmartTrack"]
+    await client.get_smart_motion_config()
+    assert client.smart_tracking_supported is False
+    with pytest.raises(camera_api.DahuaH5AError, match="local SmartTrack control"):
+        await client.set_smart_track(True)
+    assert not any(method == "configManager.setConfig" for method, _, _ in fake.calls)
+    await client.connect()
+    assert client.smart_tracking_supported is None
+
+
+@pytest.mark.asyncio
 async def test_manual_modes_override_and_restore_saved_plan(camera_api: Any) -> None:
     client, fake = make_client(camera_api)
     add_detection_schedule(fake)
