@@ -1,0 +1,34 @@
+name: 📷 New Camera Model / Compatibility Report
+description: Share test results or request support for another Port-37777 Dahua / Imou camera
+title: "[Camera]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **Open Dahua (Local NetSDK)** on another camera!
+        ⚠️ **Please redact your serial number (`sn`) and credentials** before posting.
+
+  - type: input
+    id: model
+    attributes:
+      label: Camera Vendor & Model
+      placeholder: "e.g. Dahua DH-P5AE-PV / Imou IPC-GK2CP-5C0W"
+    validations:
+      required: true
+
+  - type: input
+    id: ports
+    attributes:
+      label: Reachable TCP Ports & Firmware Version
+      placeholder: "e.g. FW V2.860..., Ports: 80 (closed/ONVIF), 554 (RTSP), 37777 (NetSDK)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: working
+    attributes:
+      label: What works and what fails?
+      description: Output of `odh info` / `odh status`, working entities, and any `configManager.getConfig` error codes (e.g. `268959743`).
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+name: 🐛 Bug Report
+description: Report a bug or unexpected behavior in the Home Assistant integration or odh CLI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Security reminder:** Please redact passwords, RTSP credentials, and serial numbers. Never attach raw `exportPackConfig` `.bin` files.
+
+  - type: input
+    id: model
+    attributes:
+      label: Camera Model
+      description: Exact model printed on the label or returned by `odh info`
+      placeholder: "e.g. Dahua DH-H5A / Dahua DH-F3D-PV / Imou Ranger RC"
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Camera Firmware Version
+      placeholder: "e.g. V2.860.0000000.26.R"
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Open Dahua & Home Assistant Versions
+      placeholder: "e.g. Open Dahua v0.2.9, Home Assistant 2026.11.2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the issue and steps to reproduce it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / RPC Error Output
+      description: Paste Home Assistant debug logs or `odh` output (with sensitive values redacted).
+      render: text
