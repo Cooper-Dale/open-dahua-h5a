@@ -7,9 +7,9 @@ import json
 import struct
 import pytest
 
-from aio_dahua_h5a.exceptions import DahuaAuthError, DahuaRpcError
-from aio_dahua_h5a.models import CameraEvent
-from aio_dahua_h5a.protocol import (
+from open_dahua.exceptions import DahuaAuthError, DahuaRpcError
+from open_dahua.models import CameraEvent
+from open_dahua.protocol import (
     CMD_JSON_RPC,
     CMD_LOGIN_REQ,
     CMD_LOGIN_RESP,

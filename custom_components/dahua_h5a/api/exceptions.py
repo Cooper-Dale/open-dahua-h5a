@@ -1,4 +1,4 @@
-"""Exceptions for aio_dahua_h5a."""
+"""Exceptions for Open Dahua."""
 
 
 class DahuaH5AError(Exception):

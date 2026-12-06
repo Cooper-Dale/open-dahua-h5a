@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Přidat kameru Dahua H5A / Hero",
-        "description": "Připojte se lokálně ke kameře Dahua H5A / řady Hero přes nativní port TCP NetSDK (37777) a port RTSP (554). Můžete přidat více kamer – každá je identifikována podle sériového čísla.",
+        "title": "Přidat kameru Open Dahua",
+        "description": "Připojte se lokálně ke kameře Dahua nebo Imou přes nativní port TCP NetSDK (37777) a port RTSP (554). Můžete přidat více kamer – každá je identifikována podle sériového čísla.",
         "data": {
           "host": "IP adresa / název hostitele kamery",
           "port": "TCP port NetSDK",
@@ -13,7 +13,7 @@
         }
       },
       "reconfigure": {
-        "title": "Přenastavit kameru Dahua H5A",
+        "title": "Přenastavit kameru Open Dahua",
         "description": "Aktualizujte IP adresu, porty nebo přihlašovací údaje této kamery.",
         "data": {
           "host": "IP adresa / název hostitele kamery",
@@ -24,7 +24,7 @@
         }
       },
       "reauth_confirm": {
-        "title": "Znovu ověřit kameru Dahua H5A",
+        "title": "Znovu ověřit kameru Open Dahua",
         "description": "Ověření pro {host} selhalo. Zadejte aktualizované přihlašovací údaje, abyste předešli zablokování účtu v kameře.",
         "data": {
           "username": "Uživatelské jméno",
@@ -46,7 +46,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Možnosti Dahua H5A",
+        "title": "Možnosti Open Dahua",
         "data": {
           "scan_interval": "Interval dotazování na stav (sekundy)",
           "stream_subtype": "Profil video streamu RTSP"

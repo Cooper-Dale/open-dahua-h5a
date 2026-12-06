@@ -12,8 +12,8 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from aio_dahua_h5a.cli import _load_dotenv
-from aio_dahua_h5a.client import DahuaH5AClient
+from open_dahua.cli import _load_dotenv
+from open_dahua import OpenDahuaClient as DahuaH5AClient
 
 COMPONENTS_TO_PROBE = [
     "global",

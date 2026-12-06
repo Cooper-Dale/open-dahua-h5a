@@ -1,6 +1,6 @@
 ptz_move:
   name: Move PTZ
-  description: Move the Dahua H5A pan/tilt motor in the specified direction.
+  description: Move the camera pan/tilt motor in the specified direction.
   target:
     entity:
       integration: dahua_h5a

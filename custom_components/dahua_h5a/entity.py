@@ -29,7 +29,7 @@ class DahuaH5AEntity(CoordinatorEntity[DahuaH5ACoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, serial)},
             name=info.machine_name
-            or f"Dahua H5A ({coordinator.config_entry.data[CONF_HOST]})",
+            or f"Open Dahua ({coordinator.config_entry.data[CONF_HOST]})",
             manufacturer=info.vendor or "Dahua",
             model=info.device_type or "DH-H5A",
             sw_version=info.software_version,

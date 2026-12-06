@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Add Dahua H5A / Hero Camera",
-        "description": "Connect locally to a Dahua H5A / Hero-series camera over the proprietary NetSDK TCP port (37777) and RTSP port (554). You can add multiple cameras—each camera is identified by its hardware serial number.",
+        "title": "Add Open Dahua Camera",
+        "description": "Connect locally to a Dahua or Imou camera over the NetSDK TCP port (37777) and RTSP port (554). You can add multiple cameras—each camera is identified by its hardware serial number.",
         "data": {
           "host": "Camera IP / Hostname",
           "port": "NetSDK TCP Port",
@@ -13,7 +13,7 @@
         }
       },
       "reconfigure": {
-        "title": "Reconfigure Dahua H5A Camera",
+        "title": "Reconfigure Open Dahua Camera",
         "description": "Update IP address, ports, or credentials for this camera.",
         "data": {
           "host": "Camera IP / Hostname",
@@ -24,7 +24,7 @@
         }
       },
       "reauth_confirm": {
-        "title": "Re-authenticate Dahua H5A Camera",
+        "title": "Re-authenticate Open Dahua Camera",
         "description": "Authentication failed for {host}. Enter the updated credentials to avoid locking out the camera account.",
         "data": {
           "username": "Username",
@@ -46,7 +46,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Dahua H5A Options",
+        "title": "Open Dahua Options",
         "data": {
           "scan_interval": "State polling interval (seconds)",
           "stream_subtype": "RTSP Video Stream Profile"

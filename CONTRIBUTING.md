@@ -14,7 +14,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/pytest -v
 ```
 
-Both components (`aio_dahua_h5a/` for standalone Python/CLI and `custom_components/dahua_h5a/api/` for Home Assistant) have **zero third-party runtime dependencies** (stdlib `asyncio` only). Please keep both copies of the core protocol/client modules in sync when modifying API methods.
+Both components (`open_dahua/` for standalone Python/CLI and `custom_components/dahua_h5a/api/` for Home Assistant) have **zero third-party runtime dependencies** (stdlib `asyncio` only). Please keep both copies of the core protocol/client modules in sync when modifying API methods.
 
 ---
 

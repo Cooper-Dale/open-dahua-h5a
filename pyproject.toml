@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aio-dahua-h5a"
+name = "open-dahua"
 version = "0.2.9"
-description = "Clean-room async Python library and CLI for local control of Dahua H5A 5MP 360° Wi-Fi 6 indoor cameras over Port 37777 (NetSDK DVR2 + JSON-RPC)"
+description = "Open Dahua — Clean-room async Python library and CLI (odh) for local control of modern HTTP-less Dahua & Imou cameras over Port 37777 (NetSDK DVR2 + JSON-RPC)"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -34,11 +34,11 @@ dev = [
 ]
 
 [project.scripts]
-odh = "aio_dahua_h5a.cli:main"
+odh = "open_dahua.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["aio_dahua_h5a*"]
+include = ["open_dahua*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

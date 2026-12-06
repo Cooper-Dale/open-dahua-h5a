@@ -1,6 +1,8 @@
-"""Clean-room async Python client and CLI for Dahua H5A 5MP 360° cameras."""
+"""Open Dahua — Clean-room async Python client for modern Dahua & Imou cameras."""
 
 from .client import DahuaH5AClient
+
+OpenDahuaClient = DahuaH5AClient
 from .exceptions import (
     DahuaAuthError,
     DahuaConnectionError,
@@ -36,6 +38,7 @@ __all__ = [
     "DahuaNetSdkProtocolClient",
     "DahuaRpcError",
     "DeviceInfo",
+    "OpenDahuaClient",
     "PtzPreset",
     "PtzStatus",
     "StorageInfo",

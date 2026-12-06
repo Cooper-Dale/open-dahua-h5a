@@ -1,4 +1,4 @@
-# Open Dahua — Local NetSDK (`open-dahua-h5a` & Home Assistant HACS Integration)
+# Open Dahua — Local NetSDK (Home Assistant HACS Integration, `open-dahua` Python Library & `odh` CLI)
 
 <p align="center">
   <a href="https://github.com/wojciehm/open-dahua-h5a/releases"><img src="https://img.shields.io/github/v/release/wojciehm/open-dahua-h5a?style=for-the-badge&logo=github" alt="GitHub Release" /></a>
@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wojciehm/open-dahua-h5a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
-Clean-room, dependency-free **Home Assistant Custom Integration (`custom_components/dahua_h5a`)**, **async Python library (`aio_dahua_h5a`)**, and **CLI (`odh`)** for 100% local control of modern HTTP-less **Dahua** and **Imou** cameras over **TCP Port `37777` (NetSDK DVR2 `0xa0` + Embedded JSON-RPC `0xf6`)** and **RTSP Port `554`**.
+Clean-room, dependency-free **Home Assistant Integration (`Open Dahua`)**, **async Python library (`open_dahua`)**, and **CLI (`odh`)** for 100% local control of modern HTTP-less **Dahua** and **Imou** cameras over **TCP Port `37777` (NetSDK DVR2 `0xa0` + Embedded JSON-RPC `0xf6`)** and **RTSP Port `554`**.
 
 > **Legal & Interoperability Notice (EU Directive 2009/24/EC Art. 6 & § 69e UrhG) & Disclaimer (Use at Your Own Risk):**  
 > This clean-room open-source project was created **solely for interoperability**—enabling legal owners of Dahua / Imou NetSDK cameras to integrate their own hardware with open-source smart home systems (**Home Assistant**) on a local network, in accordance with **Article 6 of EU Directive 2009/24/EC** and **§ 69e of the German Copyright Act (UrhG)**.  
@@ -106,15 +106,15 @@ odh events
 
 ---
 
-## Python Async API Usage
+## Python Async API Usage (`open_dahua`)
 
 ```python
 import asyncio
-from aio_dahua_h5a import DahuaH5AClient
+from open_dahua import OpenDahuaClient
 
 
 async def main() -> None:
-    async with DahuaH5AClient(
+    async with OpenDahuaClient(
         host="172.16.60.46",
         username="admin",
         password="...",

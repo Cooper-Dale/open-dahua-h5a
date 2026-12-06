@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "添加大华 H5A / Hero 摄像机",
-        "description": "通过原生 NetSDK TCP 端口 (37777) 和 RTSP 端口 (554) 本地连接到大华 H5A / Hero 系列摄像机。您可以添加多台摄像机，每台摄像机通过硬件序列号进行识别。",
+        "title": "添加 Open Dahua 摄像机",
+        "description": "通过原生 NetSDK TCP 端口 (37777) 和 RTSP 端口 (554) 本地连接到大华 (Dahua) 或乐橙 (Imou) 摄像机。您可以添加多台摄像机，每台摄像机通过硬件序列号进行识别。",
         "data": {
           "host": "摄像机 IP / 主机名",
           "port": "NetSDK TCP 端口",
@@ -13,7 +13,7 @@
         }
       },
       "reconfigure": {
-        "title": "重新配置大华 H5A 摄像机",
+        "title": "重新配置 Open Dahua 摄像机",
         "description": "更新此摄像机的 IP 地址、端口或凭据。",
         "data": {
           "host": "摄像机 IP / 主机名",
@@ -24,7 +24,7 @@
         }
       },
       "reauth_confirm": {
-        "title": "重新验证大华 H5A 摄像机",
+        "title": "重新验证 Open Dahua 摄像机",
         "description": "{host} 身份验证失败。请输入更新后的凭据，以避免摄像机账户被锁定。",
         "data": {
           "username": "用户名",
@@ -46,7 +46,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "大华 H5A 选项",
+        "title": "Open Dahua 选项",
         "data": {
           "scan_interval": "状态轮询间隔 (秒)",
           "stream_subtype": "RTSP 视频流配置文件"

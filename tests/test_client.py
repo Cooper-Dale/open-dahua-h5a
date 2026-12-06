@@ -1,11 +1,11 @@
-"""Unit tests for high-level DahuaH5AClient methods."""
+"""Unit tests for high-level OpenDahuaClient methods."""
 
 from __future__ import annotations
 
 from typing import Any
 import pytest
 
-from aio_dahua_h5a.client import DahuaH5AClient
+from open_dahua import DahuaH5AClient, OpenDahuaClient
 
 
 class FakeProtocol:
