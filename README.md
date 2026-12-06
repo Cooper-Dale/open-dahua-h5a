@@ -1,10 +1,6 @@
 # Open Dahua — Local NetSDK (`open-dahua-h5a` & Home Assistant HACS Integration)
 
 <p align="center">
-  <img src="assets/dahua-h5a-camera.webp" alt="Open Dahua — Local NetSDK Camera Integration" width="220" />
-</p>
-
-<p align="center">
   <a href="https://github.com/wojciehm/open-dahua-h5a/releases"><img src="https://img.shields.io/github/v/release/wojciehm/open-dahua-h5a?style=for-the-badge&logo=github" alt="GitHub Release" /></a>
   <a href="https://github.com/wojciehm/open-dahua-h5a/releases"><img src="https://img.shields.io/github/downloads/wojciehm/open-dahua-h5a/total?style=for-the-badge&logo=github&label=Downloads" alt="GitHub Downloads" /></a>
   <a href="https://github.com/wojciehm/open-dahua-h5a/actions/workflows/validate.yaml"><img src="https://img.shields.io/github/actions/workflow/status/wojciehm/open-dahua-h5a/validate.yaml?branch=main&style=for-the-badge&logo=homeassistant&label=HACS%20%26%20Hassfest" alt="HACS & Hassfest Validation" /></a>
@@ -30,11 +26,11 @@ Clean-room, dependency-free **Home Assistant Custom Integration (`custom_compone
 
 Modern consumer/IoT Dahua and Imou cameras disable the legacy Port `80` HTTP `/cgi-bin/*.cgi` Web API (`SupportWebService: false`) and expose local control exclusively via **TCP Port `37777`**.
 
-| Camera Model / Series | Form Factor | Support Tier | Verified Features & Notes | Tested By |
-| :--- | :--- | :--- | :--- | :--- |
-| **Dahua `DH-H5A` / `IPC-H5A` (Hero Series)** | Indoor 5MP Wi-Fi 6 PTZ | **Tier 1 — 100% Verified (Reference Hardware)** | Full PTZ + Presets, Physical Privacy Shutter (`AELensMask`), AI Human/Pet/Cry Detection, Smart Auto-Tracking, Night Vision, Siren, MicroSD Telemetry, 5MP H.265 RTSP | [`@wojciehm`](https://github.com/wojciehm) |
-| **Dahua `DH-F3D-PV`** | Outdoor Full-Color Active Deterrence Bullet | **Tier 2 — Community Tested (PR Welcome)** | Port `37777` NetSDK + RTSP, AI Detection, `speak.startPlay` Siren, `LightingLink` Deterrence Light on Motion (see [Issue #1](https://github.com/wojciehm/open-dahua-h5a/issues/1)) | [`@alexanderwohlrab1982-a11y`](https://github.com/alexanderwohlrab1982-a11y) |
-| **Other Port-`37777` Dahua / Imou Cameras** *(Picoo, Hero, Ranger, Turret)* | Indoor / Outdoor | **Community Contributions Welcome!** | Have another HTTP-less Dahua/Imou camera? Test with `odh info` / `odh status` and open an Issue or Pull Request to add capability detection & list your model here! | *Community* |
+| Photo | Camera Model / Series | Form Factor | Support Tier | Verified Features & Notes | Tested By |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| <img src="assets/dahua-h5a-camera.webp" alt="Dahua DH-H5A" width="96" /> | **Dahua `DH-H5A` / `IPC-H5A` (Hero Series)** | Indoor 5MP Wi-Fi 6 PTZ | **Tier 1 — 100% Verified (Reference Hardware)** | Full PTZ + Presets, Physical Privacy Shutter (`AELensMask`), AI Human/Pet/Cry Detection, Smart Auto-Tracking, Night Vision, Siren, MicroSD Telemetry, 5MP H.265 RTSP | [`@wojciehm`](https://github.com/wojciehm) |
+| <img src="assets/dahua-f3d-pv-camera.webp" alt="Dahua DH-F3D-PV" width="96" /> | **Dahua `DH-F3D-PV`** | Outdoor Full-Color Active Deterrence Bullet | **Tier 2 — Community Tested (PR Welcome)** | Port `37777` NetSDK + RTSP, AI Detection, `speak.startPlay` Siren, `LightingLink` Deterrence Light on Motion (see [Issue #1](https://github.com/wojciehm/open-dahua-h5a/issues/1)) | [`@alexanderwohlrab1982-a11y`](https://github.com/alexanderwohlrab1982-a11y) |
+| 📷 | **Other Port-`37777` Dahua / Imou Cameras** *(Picoo, Hero, Ranger, Turret)* | Indoor / Outdoor | **Community Contributions Welcome!** | Have another HTTP-less Dahua/Imou camera? Test with `odh info` / `odh status` and open an Issue or Pull Request to add capability detection & list your model here! | *Community* |
 
 ---
 
