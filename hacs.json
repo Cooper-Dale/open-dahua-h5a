@@ -2,6 +2,7 @@
   "name": "Open Dahua (Local NetSDK)",
   "render_readme": true,
   "zip_release": true,
+  "hide_default_branch": true,
   "filename": "dahua_h5a.zip",
   "homeassistant": "2024.11.0"
 }
