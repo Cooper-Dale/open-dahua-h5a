@@ -139,12 +139,24 @@ class DahuaH5ASwitch(DahuaH5AEntity, SwitchEntity):
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn the switch on."""
+        if self.entity_description.key == "motion_detection":
+            await self.coordinator.async_set_motion_detection(True)
+            return
+        if self.entity_description.key == "human_detection":
+            await self.coordinator.async_set_human_detection(True)
+            return
         await self.coordinator.async_execute(
             self.entity_description.turn_on_fn, self.coordinator.client
         )
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the switch off."""
+        if self.entity_description.key == "motion_detection":
+            await self.coordinator.async_set_motion_detection(False)
+            return
+        if self.entity_description.key == "human_detection":
+            await self.coordinator.async_set_human_detection(False)
+            return
         await self.coordinator.async_execute(
             self.entity_description.turn_off_fn, self.coordinator.client
         )

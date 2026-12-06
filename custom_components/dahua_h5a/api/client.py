@@ -883,7 +883,7 @@ class DahuaH5AClient:
             privacy_mode=privacy,
             smart_motion_enabled=bool(smart_cfg.get("Enable", False)),
             human_detection=bool(smart_cfg.get("Enable", False) and obj_types.get("Human", False)),
-            pet_detection=bool(obj_types.get("Animal", False)),
+            pet_detection=bool(smart_cfg.get("Enable", False) and obj_types.get("Animal", False)),
             smart_track=bool(smart_cfg.get("SmartTrack", False)),
             smart_sensitivity=str(smart_cfg.get("Sensitivity", "Middle")),
             motion_detection=motion,

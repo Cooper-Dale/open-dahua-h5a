@@ -313,3 +313,117 @@ async def test_motion_switch_preserves_existing_schedule(camera_api: Any) -> Non
     assert fake.configs["MotionDetect"][0]["Enable"] is False
     await client.set_motion_detection(True)
     assert fake.configs["MotionDetect"][0]["EventHandler"]["TimeSection"] == schedule
+
+
+def make_detection_controller(camera_api: Any, fake_client: Any, saved: Any = None) -> tuple[Any, list]:
+    module = importlib.import_module(camera_api.__name__ + ".detection")
+    persisted = []
+
+    async def save(data: dict) -> None:
+        persisted.append(copy.deepcopy(data))
+
+    return module.DetectionController(fake_client, save, saved), persisted
+
+
+def add_detection_schedule(fake: FakeProtocol) -> None:
+    fake.configs["MotionDetect"][0]["EventHandler"] = {
+        "TimeSection": [["1 07:00:00-17:00:00", "0 00:00:00-23:59:59"] for _ in range(7)],
+        "RecordEnable": True,
+    }
+
+
+@pytest.mark.asyncio
+async def test_manual_modes_override_and_restore_saved_plan(camera_api: Any) -> None:
+    client, fake = make_client(camera_api)
+    add_detection_schedule(fake)
+    original = copy.deepcopy(fake.configs)
+    controller, persisted = make_detection_controller(camera_api, client)
+    await controller.refresh()
+    assert controller.mode == "scheduled"
+    assert len(persisted) == 1
+
+    await controller.set_mode("on")
+    assert controller.mode == "on"
+    assert fake.configs["MotionDetect"][0]["EventHandler"]["TimeSection"] == [
+        ["1 00:00:00-23:59:59", "0 00:00:00-23:59:59"] for _ in range(7)
+    ]
+    await controller.set_mode("off")
+    assert controller.mode == "off"
+    assert fake.configs["MotionDetect"][0]["Enable"] is False
+    assert fake.configs["SmartMotionDetect"][0]["Enable"] is False
+    await controller.set_mode("scheduled")
+    assert controller.mode == "scheduled"
+    assert fake.configs == original
+
+
+@pytest.mark.asyncio
+async def test_saved_plan_survives_controller_restart(camera_api: Any) -> None:
+    client, fake = make_client(camera_api)
+    add_detection_schedule(fake)
+    original = copy.deepcopy(fake.configs)
+    controller, persisted = make_detection_controller(camera_api, client)
+    await controller.set_mode("on")
+    replacement, _ = make_detection_controller(camera_api, client, persisted[0])
+    await replacement.refresh()
+    assert replacement.mode == "on"
+    await replacement.set_mode("scheduled")
+    assert fake.configs == original
+
+
+@pytest.mark.asyncio
+async def test_backup_failure_prevents_camera_writes(camera_api: Any) -> None:
+    client, fake = make_client(camera_api)
+    add_detection_schedule(fake)
+    module = importlib.import_module(camera_api.__name__ + ".detection")
+
+    async def fail_save(data: dict) -> None:
+        raise OSError("Storage is unavailable")
+
+    controller = module.DetectionController(client, fail_save)
+    with pytest.raises(OSError):
+        await controller.set_mode("on")
+    assert not any(method == "configManager.setConfig" for method, _, _ in fake.calls)
+
+
+@pytest.mark.asyncio
+async def test_unknown_schedule_prevents_camera_writes(camera_api: Any) -> None:
+    client, fake = make_client(camera_api)
+    controller, _ = make_detection_controller(camera_api, client)
+    with pytest.raises(camera_api.DahuaH5AError):
+        await controller.set_mode("on")
+    assert not any(method == "configManager.setConfig" for method, _, _ in fake.calls)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("auth_failure", [False, True])
+async def test_partial_mode_write_rolls_back_except_after_auth_rejection(
+    camera_api: Any, auth_failure: bool
+) -> None:
+    client, fake = make_client(camera_api)
+    add_detection_schedule(fake)
+    fake.configs["SmartMotionDetect"][0]["Enable"] = False
+    original = copy.deepcopy(fake.configs)
+    original_rpc = fake.rpc
+    failed = False
+    error = camera_api.DahuaAuthError("Auth rejected") if auth_failure else camera_api.DahuaRpcError(
+        "configManager.setConfig", {"code": 268894210, "message": "PermissionDenied"}
+    )
+
+    async def rpc(method: str, params: Any = None, **kwargs: Any) -> dict:
+        nonlocal failed
+        if method == "configManager.setConfig" and params["name"] == "SmartMotionDetect" and not failed:
+            failed = True
+            fake.calls.append((method, params, None))
+            raise error
+        return await original_rpc(method, params, **kwargs)
+
+    fake.rpc = rpc
+    controller, _ = make_detection_controller(camera_api, client)
+    with pytest.raises(type(error)) as raised:
+        await controller.set_mode("on")
+    assert raised.value is error
+    if auth_failure:
+        writes = [params["name"] for method, params, _ in fake.calls if method == "configManager.setConfig"]
+        assert writes == ["MotionDetect", "SmartMotionDetect"]
+    else:
+        assert fake.configs == original

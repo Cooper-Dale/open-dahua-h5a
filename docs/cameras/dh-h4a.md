@@ -13,12 +13,12 @@
 | :--- | :--- | :--- |
 | Authentication and device identity | Successful local login and model/firmware reads | NetSDK on TCP `37777`, `magicBox.*` |
 | Full state polling | Repeated polling succeeds after the optional-RPC fallbacks below | `get_full_state()` |
-| Motion detection switch | Disabled and re-enabled, read back from the camera, and tested through Home Assistant | `MotionDetect[0].Enable` |
+| Motion detection switch | Disabled and re-enabled through Home Assistant; manual override tested on hardware outside the armed periods | `MotionDetect[0].Enable` and `EventHandler.TimeSection` |
 | AI human detection switch | Disabled and re-enabled, with state read back and the original table restored | `SmartMotionDetect[0].Enable` |
-| Existing detection schedule | Full `MotionDetect` table compared before and after switch tests; unchanged | `MotionDetect[0].EventHandler.TimeSection` |
+| Saved detection schedule | Forced all-day detection, then restored the original motion and smart-detection tables exactly | `DetectionController` and `MotionDetect[0].EventHandler.TimeSection` |
 | RTSP live video | Existing RTSP connection and Home Assistant camera view work | RTSP on TCP `554` |
 | MicroSD telemetry | Status and capacity/usage values readable in Home Assistant | `storage.getDeviceAllInfo` |
-| Event subscription | `eventManager.attach` accepted a subscription and returned a SID | Actual motion/person `Start` / `Stop` delivery remains unverified |
+| Motion events | Two physical walk tests delivered `VideoMotion` `Start` and `Stop` outside the original armed periods with detection forced on | `eventManager.attach` |
 
 Other controls exposed by the integration, including siren playback, pet detection,
 privacy mode, PTZ movement, presets, and audio settings, were not verified on this
@@ -69,9 +69,30 @@ the object filter and other settings. Other models retain the existing
 The reported human-detection switch state now requires both `Enable` and
 `ObjectTypes.Human` to be true.
 
-### Preserve the camera's armed periods
+### Manual detection overrides and saved armed periods
 
-Neither switch rewrites the camera's existing schedule. Switching detection
-back on re-enables it within its configured armed periods; it does not create
-a schedule override. Live motion/person events still need verification during
-an active armed period. The schedule was not widened for the hardware tests.
+On this model, enabling `MotionDetect.Enable` alone does not bypass the armed
+periods. Home Assistant therefore provides a **Detection mode** select:
+
+- **Scheduled** restores the saved armed periods and original motion/smart Enable flags.
+- **Forced on** enables motion and smart detection and sets all seven days to all-day detection.
+- **Off** disables both detection engines.
+
+Turning the motion switch on selects **Forced on**; turning it off selects
+**Off**. Turning human detection on also selects **Forced on**. Turning human
+detection off disables the smart engine while retaining basic motion detection.
+The standalone client's low-level `set_motion_detection()` still changes only
+the Enable flag; callers can use `DetectionController` for the override behavior.
+
+Home Assistant saves the original plan in its local storage before the first
+override. The saved plan survives integration and Home Assistant restarts.
+Returning to **Scheduled** restores only the schedule and Enable flags; current
+sensitivity, object filters and recording settings are preserved. The saved plan
+is the one first read by this installation; changes to armed periods made later
+in DMSS do not replace that backup automatically.
+
+The hardware test temporarily enabled all-day detection, received actual motion
+events and restored both full configuration tables exactly. The user also
+confirmed physical automatic tracking while tracking was enabled in DMSS.
+Separate human-event delivery and local control of automatic tracking remain
+unverified; the standard `SmartMotionDetect.SmartTrack` field is absent.
