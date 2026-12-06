@@ -1,4 +1,4 @@
-"""Command-line interface (`dahua-h5a`) for controlling Dahua H5A cameras locally."""
+"""Command-line interface (`odh`) for controlling Open Dahua NetSDK cameras locally."""
 
 from __future__ import annotations
 
@@ -41,12 +41,9 @@ def _parse_bool(value: str) -> bool:
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    prog_name = "odh" if not sys.argv or not sys.argv[0] else Path(sys.argv[0]).name
-    if prog_name.startswith("python"):
-        prog_name = "odh"
     parser = argparse.ArgumentParser(
-        prog=prog_name,
-        description="Local Port 37777 NetSDK/JSON-RPC controller for Dahua H5A 360° cameras",
+        prog="odh",
+        description="Open Dahua (odh) — Local Port 37777 NetSDK/JSON-RPC camera controller",
     )
     parser.add_argument(
         "--env-file",

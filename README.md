@@ -11,7 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wojciehm/open-dahua-h5a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
-Clean-room, dependency-free **Home Assistant Custom Integration (`custom_components/dahua_h5a`)**, **async Python library (`aio_dahua_h5a`)**, and **CLI (`odh` / `dahua-h5a`)** for 100% local control of modern HTTP-less **Dahua** and **Imou** cameras (starting with the **Dahua H5A / Hero Series** as 100%-verified reference hardware, and open to community-contributed models) over **TCP Port `37777` (NetSDK DVR2 `0xa0` + Embedded JSON-RPC `0xf6`)** and **RTSP Port `554`**.
+Clean-room, dependency-free **Home Assistant Custom Integration (`custom_components/dahua_h5a`)**, **async Python library (`aio_dahua_h5a`)**, and **CLI (`odh`)** for 100% local control of modern HTTP-less **Dahua** and **Imou** cameras over **TCP Port `37777` (NetSDK DVR2 `0xa0` + Embedded JSON-RPC `0xf6`)** and **RTSP Port `554`**.
 
 > **Legal & Interoperability Notice (EU Directive 2009/24/EC Art. 6 & § 69e UrhG) & Disclaimer (Use at Your Own Risk):**  
 > This clean-room open-source project was created **solely for interoperability**—enabling legal owners of Dahua / Imou NetSDK cameras to integrate their own hardware with open-source smart home systems (**Home Assistant**) on a local network, in accordance with **Article 6 of EU Directive 2009/24/EC** and **§ 69e of the German Copyright Act (UrhG)**.  
@@ -22,23 +22,23 @@ Clean-room, dependency-free **Home Assistant Custom Integration (`custom_compone
 
 ---
 
-## Supported Cameras & Community Compatibility Matrix
+## Supported Cameras & Per-Model Feature Docs
 
-Modern consumer/IoT Dahua and Imou cameras disable the legacy Port `80` HTTP `/cgi-bin/*.cgi` Web API (`SupportWebService: false`) and expose local control exclusively via **TCP Port `37777`**.
+Modern consumer/IoT Dahua and Imou cameras disable the legacy Port `80` HTTP `/cgi-bin/*.cgi` Web API (`SupportWebService: false`) and expose local control exclusively via **TCP Port `37777`**. Each supported or community-tested model has its own dedicated feature matrix, RPC table mapping, and firmware quirk documentation in [`docs/cameras/`](docs/cameras/):
 
-| Photo | Camera Model / Series | Form Factor | Support Tier | Verified Features & Notes | Tested By |
+| Photo | Camera Model & Feature Spec | Form Factor | Support Tier | Highlights | Tested By |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| <img src="assets/dahua-h5a-camera.webp" alt="Dahua DH-H5A" width="96" /> | **Dahua `DH-H5A` / `IPC-H5A` (Hero Series)** | Indoor 5MP Wi-Fi 6 PTZ | **Tier 1 — 100% Verified (Reference Hardware)** | Full PTZ + Presets, Physical Privacy Shutter (`AELensMask`), AI Human/Pet/Cry Detection, Smart Auto-Tracking, Night Vision, Siren, MicroSD Telemetry, 5MP H.265 RTSP | [`@wojciehm`](https://github.com/wojciehm) |
-| <img src="assets/dahua-f3d-pv-camera.webp" alt="Dahua DH-F3D-PV" width="96" /> | **Dahua `DH-F3D-PV`** | Outdoor Full-Color Active Deterrence Bullet | **Tier 2 — Community Tested (PR Welcome)** | Port `37777` NetSDK + RTSP, AI Detection, `speak.startPlay` Siren, `LightingLink` Deterrence Light on Motion (see [Issue #1](https://github.com/wojciehm/open-dahua-h5a/issues/1)) | [`@alexanderwohlrab1982-a11y`](https://github.com/alexanderwohlrab1982-a11y) |
-| 📷 | **Other Port-`37777` Dahua / Imou Cameras** *(Picoo, Hero, Ranger, Turret)* | Indoor / Outdoor | **Community Contributions Welcome!** | Have another HTTP-less Dahua/Imou camera? Test with `odh info` / `odh status` and open an Issue or Pull Request to add capability detection & list your model here! | *Community* |
+| <img src="assets/dahua-h5a-camera.webp" alt="Dahua DH-H5A" width="96" /> | [**Dahua `DH-H5A` / `IPC-H5A` (Hero Series)**](docs/cameras/dh-h5a.md) | Indoor 5MP Wi-Fi 6 PTZ | **Tier 1 — 100% Verified (Reference Hardware)** | 31 HA entities: PTZ + Presets, Privacy Shutter (`AELensMask`), AI Human/Pet/Cry, Smart Auto-Tracking, Night Vision, Siren, MicroSD, 5MP H.265 RTSP | [`@wojciehm`](https://github.com/wojciehm) |
+| <img src="assets/dahua-f3d-pv-camera.webp" alt="Dahua DH-F3D-PV" width="96" /> | [**Dahua `DH-F3D-PV`**](docs/cameras/dh-f3d-pv.md) | Outdoor Full-Color Active Deterrence Bullet | **Tier 2 — Community Tested ([Issue #1](https://github.com/wojciehm/open-dahua-h5a/issues/1))** | Port `37777` NetSDK + RTSP, AI Human/Vehicle, `speak.startPlay` Siren, `LightingLink` Local Deterrence Floodlight on Motion | [`@alexanderwohlrab1982-a11y`](https://github.com/alexanderwohlrab1982-a11y) |
+| ➕ | [**Add Your Camera Model (`_TEMPLATE.md`)**](docs/cameras/_TEMPLATE.md) | Indoor / Outdoor *(Hero, Picoo, Ranger, Bullet, Turret)* | **Community Contributions Welcome!** | Copy [`docs/cameras/_TEMPLATE.md`](docs/cameras/_TEMPLATE.md), probe your camera with `odh info` / `odh status`, and open a Pull Request! | *Community* |
 
 ---
 
 ## Why Port `37777` Instead of HTTP Port `80`?
 
-On the consumer/IoT **Dahua H5A (`DH-H5A`)** (firmware `V2.860.0000000.26.R`) and newer Hero / F-series / Picoo cameras, firmware explicitly disables the legacy HTTP Web UI and `/cgi-bin/*.cgi` API (`"DeviceWebCaps": {"SupportLocalWebSource": false, "SupportWebService": false}`). Port `80` only runs an embedded `gSOAP/2.8` ONVIF endpoint (or nothing at all), while **Port `37777`** exposes the complete JSON-RPC control plane encapsulated inside 32-byte DVR2 binary frames (`0xa0` login + `0xf6` JSON-RPC).
+On modern consumer/IoT Dahua cameras (such as **Dahua `DH-H5A`**, **`DH-F3D-PV`**, Hero, and Picoo series), firmware explicitly disables the legacy HTTP Web UI and `/cgi-bin/*.cgi` API (`"DeviceWebCaps": {"SupportLocalWebSource": false, "SupportWebService": false}`). Port `80` only runs a minimal `gSOAP/2.8` ONVIF endpoint (or does not respond to HTTP at all), while **Port `37777`** exposes the complete JSON-RPC control plane encapsulated inside 32-byte DVR2 binary frames (`0xa0` login + `0xf6` JSON-RPC).
 
-See [`docs/PROTOCOL_SPEC.md`](docs/PROTOCOL_SPEC.md) for the full byte-level specification, including the `DH_Superencipherment` Base62 password hash and `0xf6` frame reassembly rules, and [`docs/h5a_capabilities.json`](docs/h5a_capabilities.json) for the complete camera capability and RPC method dump.
+See [`docs/PROTOCOL_SPEC.md`](docs/PROTOCOL_SPEC.md) for the full byte-level specification, including the `DH_Superencipherment` Base62 password hash and `0xf6` frame reassembly rules.
 
 ---
 
@@ -46,7 +46,7 @@ See [`docs/PROTOCOL_SPEC.md`](docs/PROTOCOL_SPEC.md) for the full byte-level spe
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=wojciehm&repository=open-dahua-h5a&category=integration)
 
-The repository is structured as a ready-to-install **HACS Default Integration** (`custom_components/dahua_h5a` + `hacs.json`) with a full UI `ConfigFlow` (no YAML or static files required):
+The repository is available in the **HACS Default Store** (`custom_components/dahua_h5a` + `hacs.json`) with a full UI `ConfigFlow`, automatic re-authentication (`async_step_reauth`), and multi-camera support (no YAML required):
 
 1. Open **HACS** in Home Assistant and search for **Open Dahua (Local NetSDK)** *(or click the **Open in HACS** button above)*.
 2. Click **Download** and restart Home Assistant.
@@ -54,45 +54,10 @@ The repository is structured as a ready-to-install **HACS Default Integration** 
 4. Enter your camera's **IP / Hostname**, **NetSDK Port (`37777`)**, **RTSP Port (`554`)**, **Username (`admin`)**, and **Password**.
 5. Repeat **Add Integration** for as many cameras as you have—each camera is uniquely identified by its hardware serial number (`magicBox.getSerialNo`) and maintains its own isolated TCP `37777` connection and real-time event stream.
 
-### Exposed Home Assistant Entities (per camera)
+![Open Dahua Live Device View in Home Assistant](assets/dahua-h5a-home-assistant-live-device.webp)
 
-![Dahua H5A Live Device View in Home Assistant](assets/dahua-h5a-home-assistant-live-device.webp)
-
-- **Camera**: 5MP H.265 Live Stream (`subtype=0`) or Sub Stream (`subtype=1`), RTSP JPEG Snapshots, Turn On/Off mapped to physical Privacy Shutter, plus entity services (`dahua_h5a.ptz_move`, `dahua_h5a.ptz_goto_preset`, `dahua_h5a.ptz_set_preset`, `dahua_h5a.ptz_remove_preset`, `dahua_h5a.trigger_siren`).
-- **Switches (9)**: Privacy Mask (Hide Lens), AI Human Detection, AI Pet Detection, AI Smart Auto-Tracking, Motion Detection, Abnormal Sound / Baby Cry Detection, Stream Audio Recording, Image Mirror, Image Flip (180° Ceiling Mount).
-- **Selects (2)**: Night Vision IR Mode (`auto` / `off` / `on`), Dynamic PTZ Preset Selector.
-- **Numbers (3)**: Speaker Volume (`0–100%`), Microphone Sensitivity (`0–100%`), Sound Detection Sensitivity (`1–100%`).
-- **Buttons (6)**: PTZ Up, PTZ Down, PTZ Left, PTZ Right, Trigger Siren, Calibrate PTZ.
-- **Binary Sensors (5)**: Motion (`VideoMotion`), Person Detected (`SmartMotionHuman`), Sound / Cry Detected (`AudioMutation` / `BabyCry`), Privacy Shutter Closed, Status Indicator LED (read-only diagnostic).
-- **Sensors (5)**: MicroSD Card Status, MicroSD Used (`%`), MicroSD Free Space (`GB`), PTZ Pan Angle, PTZ Tilt Angle.
-
-> [!CAUTION]
-> **Known Firmware Bug on `DH-H5A` (`V2.860.0000000.26.R`) — Front Green Status LED (`LightGlobal`):**  
-> In Home Assistant, `Status Indicator LED` is intentionally exposed **only as a read-only diagnostic binary sensor** (`binary_sensor.<camera>_status_led`), with no writable switch entity.  
-> On `DH-H5A` firmware `V2.860.0000000.26.R`, calling `configManager.setConfig("LightGlobal", ...)` over Port `37777` JSON-RPC (even with `{"Enable": true}`) overwrites an internal 16-byte block in the camera's encrypted flash configuration at offset `0x23760` (`4d85760d2339312ec949ed08e6d75ec7` → `37afe76e65aafaac7cecf9270520d4d6`), which **permanently turns off the front green status LED** across reboots even though `getConfig("LightGlobal")` still reports `Enable: true`.  
-> Do **not** run `odh led` via CLI on `DH-H5A` unless you intend to keep the green status LED permanently off (or have backed up your `146,240`-byte binary flash configuration via `await client.export_pack_config()` / `await client.import_pack_config(pack_bytes)`).
-
----
-
-## Supported Camera Features
-
-| Feature | Port `37777` RPC / Config Table | CLI Subcommand (`odh`) |
-| :--- | :--- | :--- |
-| **Privacy Mode (Physical Lens Mask)** | `AELensMask` (`Status: true/false`) | `odh privacy [on\|off]` |
-| **AI Human Detection** | `SmartMotionDetect` (`ObjectTypes.Human`) | `odh human-detect [on\|off]` |
-| **AI Pet / Animal Detection** | `SmartMotionDetect` (`ObjectTypes.Animal`) | `odh pet-detect [on\|off]` |
-| **Smart Auto-Tracking (PTZ)** | `SmartMotionDetect` (`SmartTrack`) | `odh smart-track [on\|off]` |
-| **Motion Detection & Sensitivity** | `MotionDetect` + `SmartMotionDetect` (`Low`/`Middle`/`High`) | `odh motion-detect [on\|off] [--sensitivity ...]` |
-| **Abnormal Sound / Baby Cry Detection** | `AudioDetect` (`Enable`, `AnomalyDetect`, `AnomalySensitive`) | `odh audio-detect [on\|off] [--sensitivity 1..100]` |
-| **Front Status Indicator LED** | `LightGlobal` (`Enable`) | `odh led [on\|off]` |
-| **Night Vision & ICR Filter** | `Lighting` (`Auto`/`Manual`/`Off`) + `VideoInDayNight` (`Brightness`/`Color`/`BlackWhite`) | `odh night-vision [auto\|night\|day]` |
-| **Image 180° Flip & Horizontal Mirror** | `VideoInOptions` + `VideoImageControl` | `odh flip [on\|off]`, `odh mirror [on\|off]` |
-| **Mic / Speaker Volume & Denoise** | `AudioInputVolume`, `AudioOutputVolume`, `AudioInDenoise`, `Encode` | `odh volume [--mic N] [--speaker N] [--denoise on\|off]` |
-| **Built-in Siren / Audio Alarm** | `CoaxialControlIO` + `speak` + `Sound` | `odh siren [status\|on\|off] [--duration S] [--volume N]` |
-| **PTZ Pan / Tilt / Presets / Calibration** | `ptz.factory.instance` -> `ptz.start`, `ptz.stop`, `ptz.gotoPreset`, `ptz.restartPtz` | `odh ptz <up\|down\|left\|right\|preset\|calibrate>` |
-| **MicroSD Storage Telemetry** | `storage.getDeviceAllInfo` | `odh storage` |
-| **Real-Time Event Stream** | `eventManager.attach` -> `client.notifyEventStream` & `eventManager.getEventIndexes` | `odh events` |
-| **5MP RTSP Snapshot & Streams** | `rtsp://<host>:554/cam/realmonitor?channel=1&subtype=0\|1` | `odh snapshot -o snap.jpg` |
+> **Per-camera entity lists, RPC tables & firmware quirks:**  
+> Every camera model exposes different NetSDK tables and hardware capabilities. Check your model's dedicated page under [`docs/cameras/`](docs/cameras/) (for example [`docs/cameras/dh-h5a.md`](docs/cameras/dh-h5a.md) for the 31 entities and `LightGlobal` LED notes on `DH-H5A`, or [`docs/cameras/dh-f3d-pv.md`](docs/cameras/dh-f3d-pv.md) for `DH-F3D-PV`).
 
 ---
 
@@ -105,9 +70,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 
 ---
 
-## CLI Usage (`odh` / `dahua-h5a`)
-
-> **Note:** The CLI binary is available as **`odh`** (Open Dahua) or **`dahua-h5a`**. Both commands accept identical flags and subcommands.
+## CLI Usage (`odh`)
 
 ```bash
 # Hardware, firmware, and RTSP URLs
@@ -116,7 +79,7 @@ odh info
 # Complete camera state (privacy, AI, LED, night vision, volumes, PTZ, MicroSD, active alarms)
 odh status
 
-# Toggle Privacy Mode (physical lens mask)
+# Toggle Privacy Mode (on models with AELensMask shutter, e.g. DH-H5A)
 odh privacy on
 odh privacy off
 
@@ -125,16 +88,15 @@ odh human-detect on
 odh pet-detect on
 odh smart-track on
 
-# Status LED & Night Vision
-odh led off
+# Night Vision Mode
 odh night-vision auto
 
-# PTZ Control & Presets
+# PTZ Control & Presets (on PTZ models)
 odh presets
 odh ptz left --speed 4 --duration 0.35
 odh ptz preset --index 1
 
-# Capture 5MP JPEG Snapshot via RTSP
+# Capture JPEG Snapshot via RTSP
 odh snapshot -o snapshot.jpg
 
 # Subscribe to real-time motion / human / pet / cry events
@@ -167,6 +129,15 @@ async def main() -> None:
 
 asyncio.run(main())
 ```
+
+---
+
+## Contributing a New Camera Model
+
+1. Copy [`docs/cameras/_TEMPLATE.md`](docs/cameras/_TEMPLATE.md) to `docs/cameras/<model-slug>.md` and add a `512×512` `.webp` thumbnail in `assets/<model-slug>-camera.webp`.
+2. Probe your camera over Port `37777` using `odh info` and `odh status`, documenting which RPC tables work (`✅`), are read-only (`📖`), or are not present on your hardware (`➖ N/A`).
+3. Ensure unsupported tables degrade gracefully without breaking `DahuaAuthError` (`ConfigEntryAuthFailed` lockout protection) or existing Tier-1 models.
+4. Add your camera to the table in `README.md`, run `.venv/bin/pytest -v`, and open a Pull Request!
 
 ---
 

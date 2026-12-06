@@ -35,7 +35,6 @@ dev = [
 
 [project.scripts]
 odh = "aio_dahua_h5a.cli:main"
-dahua-h5a = "aio_dahua_h5a.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
