@@ -1,7 +1,7 @@
-# open-dahua-h5a (`aio-dahua-h5a` & Home Assistant HACS Integration)
+# Open Dahua — Local NetSDK (`open-dahua-h5a` & Home Assistant HACS Integration)
 
 <p align="center">
-  <img src="assets/dahua-h5a-camera.webp" alt="Dahua H5A / Hero Series Indoor PT Camera" width="220" />
+  <img src="assets/dahua-h5a-camera.webp" alt="Open Dahua — Local NetSDK Camera Integration" width="220" />
 </p>
 
 <p align="center">
@@ -15,10 +15,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wojciehm/open-dahua-h5a?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
-Clean-room, dependency-free **Home Assistant Custom Integration (`custom_components/dahua_h5a`)**, **async Python library (`aio_dahua_h5a`)**, and **CLI (`dahua-h5a`)** for 100% local control of **Dahua H5A 5MP 360° Indoor Wi-Fi 6 (`DH-H5A` / `IPC-H5A`)** and Hero-series cameras over **TCP Port `37777` (NetSDK DVR2 `0xa0` + Embedded JSON-RPC `0xf6`)** and **RTSP Port `554`**.
+Clean-room, dependency-free **Home Assistant Custom Integration (`custom_components/dahua_h5a`)**, **async Python library (`aio_dahua_h5a`)**, and **CLI (`odh` / `dahua-h5a`)** for 100% local control of modern HTTP-less **Dahua** and **Imou** cameras (starting with the **Dahua H5A / Hero Series** as 100%-verified reference hardware, and open to community-contributed models) over **TCP Port `37777` (NetSDK DVR2 `0xa0` + Embedded JSON-RPC `0xf6`)** and **RTSP Port `554`**.
 
 > **Legal & Interoperability Notice (EU Directive 2009/24/EC Art. 6 & § 69e UrhG) & Disclaimer (Use at Your Own Risk):**  
-> This clean-room open-source project was created **solely for interoperability**—enabling legal owners of Dahua H5A / Hero-series cameras to integrate their own hardware with open-source smart home systems (**Home Assistant**) on a local network, in accordance with **Article 6 of EU Directive 2009/24/EC** and **§ 69e of the German Copyright Act (UrhG)**.  
+> This clean-room open-source project was created **solely for interoperability**—enabling legal owners of Dahua / Imou NetSDK cameras to integrate their own hardware with open-source smart home systems (**Home Assistant**) on a local network, in accordance with **Article 6 of EU Directive 2009/24/EC** and **§ 69e of the German Copyright Act (UrhG)**.  
 > - **Use at your own risk (`AS IS`, No Warranty):** This software communicates directly with the camera's internal NetSDK configuration tables and flash NVRAM over TCP Port `37777`. It is provided **"AS IS"** without warranty of any kind. You use this integration and CLI entirely at your own risk; the authors are not responsible for any configuration corruption, hardware/firmware quirks, or device issues.  
 > - **No circumvention of security or access controls:** Valid administrator credentials (`username` and `password`) for the device are strictly required.  
 > - **Zero vendor code:** This repository contains **no** proprietary Dahua SDK libraries, binary blobs, or firmware files—only an independent Python `asyncio` implementation built from scratch by **Google Antigravity (Gemini 4 Argon High)**.  
@@ -26,9 +26,21 @@ Clean-room, dependency-free **Home Assistant Custom Integration (`custom_compone
 
 ---
 
+## Supported Cameras & Community Compatibility Matrix
+
+Modern consumer/IoT Dahua and Imou cameras disable the legacy Port `80` HTTP `/cgi-bin/*.cgi` Web API (`SupportWebService: false`) and expose local control exclusively via **TCP Port `37777`**.
+
+| Camera Model / Series | Form Factor | Support Tier | Verified Features & Notes | Tested By |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dahua `DH-H5A` / `IPC-H5A` (Hero Series)** | Indoor 5MP Wi-Fi 6 PTZ | **Tier 1 — 100% Verified (Reference Hardware)** | Full PTZ + Presets, Physical Privacy Shutter (`AELensMask`), AI Human/Pet/Cry Detection, Smart Auto-Tracking, Night Vision, Siren, MicroSD Telemetry, 5MP H.265 RTSP | [`@wojciehm`](https://github.com/wojciehm) |
+| **Dahua `DH-F3D-PV`** | Outdoor Full-Color Active Deterrence Bullet | **Tier 2 — Community Tested (PR Welcome)** | Port `37777` NetSDK + RTSP, AI Detection, `speak.startPlay` Siren, `LightingLink` Deterrence Light on Motion (see [Issue #1](https://github.com/wojciehm/open-dahua-h5a/issues/1)) | [`@alexanderwohlrab1982-a11y`](https://github.com/alexanderwohlrab1982-a11y) |
+| **Other Port-`37777` Dahua / Imou Cameras** *(Picoo, Hero, Ranger, Turret)* | Indoor / Outdoor | **Community Contributions Welcome!** | Have another HTTP-less Dahua/Imou camera? Test with `odh info` / `odh status` and open an Issue or Pull Request to add capability detection & list your model here! | *Community* |
+
+---
+
 ## Why Port `37777` Instead of HTTP Port `80`?
 
-On the consumer/IoT **Dahua H5A (`DH-H5A`)**, firmware `V2.860.0000000.26.R` explicitly disables the legacy HTTP Web UI and `/cgi-bin/*.cgi` API (`"DeviceWebCaps": {"SupportLocalWebSource": false, "SupportWebService": false}`). Port `80` only runs an embedded `gSOAP/2.8` ONVIF endpoint, while **Port `37777`** exposes the complete JSON-RPC control plane encapsulated inside 32-byte DVR2 binary frames (`0xa0` login + `0xf6` JSON-RPC).
+On the consumer/IoT **Dahua H5A (`DH-H5A`)** (firmware `V2.860.0000000.26.R`) and newer Hero / F-series / Picoo cameras, firmware explicitly disables the legacy HTTP Web UI and `/cgi-bin/*.cgi` API (`"DeviceWebCaps": {"SupportLocalWebSource": false, "SupportWebService": false}`). Port `80` only runs an embedded `gSOAP/2.8` ONVIF endpoint (or nothing at all), while **Port `37777`** exposes the complete JSON-RPC control plane encapsulated inside 32-byte DVR2 binary frames (`0xa0` login + `0xf6` JSON-RPC).
 
 See [`docs/PROTOCOL_SPEC.md`](docs/PROTOCOL_SPEC.md) for the full byte-level specification, including the `DH_Superencipherment` Base62 password hash and `0xf6` frame reassembly rules, and [`docs/h5a_capabilities.json`](docs/h5a_capabilities.json) for the complete camera capability and RPC method dump.
 
@@ -38,11 +50,11 @@ See [`docs/PROTOCOL_SPEC.md`](docs/PROTOCOL_SPEC.md) for the full byte-level spe
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=wojciehm&repository=open-dahua-h5a&category=integration)
 
-The repository is structured as a ready-to-install **HACS Integration** (`custom_components/dahua_h5a` + `hacs.json`) with a full UI `ConfigFlow` (no YAML or static files required):
+The repository is structured as a ready-to-install **HACS Default Integration** (`custom_components/dahua_h5a` + `hacs.json`) with a full UI `ConfigFlow` (no YAML or static files required):
 
-1. Open **HACS** in Home Assistant and search for **Dahua H5A (Local NetSDK)** *(or click the **Open in HACS** button above; if installing manually before catalog sync, open **HACS → Custom repositories** and add `https://github.com/wojciehm/open-dahua-h5a` as **Integration**)*.
+1. Open **HACS** in Home Assistant and search for **Open Dahua (Local NetSDK)** *(or click the **Open in HACS** button above)*.
 2. Click **Download** and restart Home Assistant.
-3. Go to **Settings -> Devices & Services -> Add Integration** and search for **Dahua H5A (Local NetSDK)**.
+3. Go to **Settings -> Devices & Services -> Add Integration** and search for **Open Dahua (Local NetSDK)**.
 4. Enter your camera's **IP / Hostname**, **NetSDK Port (`37777`)**, **RTSP Port (`554`)**, **Username (`admin`)**, and **Password**.
 5. Repeat **Add Integration** for as many cameras as you have—each camera is uniquely identified by its hardware serial number (`magicBox.getSerialNo`) and maintains its own isolated TCP `37777` connection and real-time event stream.
 
