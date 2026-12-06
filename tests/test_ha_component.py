@@ -28,11 +28,13 @@ def test_hacs_and_manifest_valid_json() -> None:
     hacs = json.loads((REPO_ROOT / "hacs.json").read_text(encoding="utf-8"))
     assert "name" in hacs
     assert hacs["homeassistant"] == "2024.11.0"
+    assert hacs["zip_release"] is True
+    assert hacs["filename"] == "dahua_h5a.zip"
 
     manifest = json.loads((CC_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["domain"] == "dahua_h5a"
     assert manifest["config_flow"] is True
-    assert manifest["version"] == "0.2.7"
+    assert manifest["version"] == "0.2.8"
 
     strings = json.loads((CC_DIR / "strings.json").read_text(encoding="utf-8"))
     expected_paths = _collect_key_paths(strings)

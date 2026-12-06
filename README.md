@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/wojciehm/open-dahua-h5a/releases"><img src="https://img.shields.io/github/v/release/wojciehm/open-dahua-h5a?style=for-the-badge&logo=github" alt="GitHub Release" /></a>
+  <a href="https://github.com/wojciehm/open-dahua-h5a/releases"><img src="https://img.shields.io/github/downloads/wojciehm/open-dahua-h5a/total?style=for-the-badge&logo=github&label=Downloads" alt="GitHub Downloads" /></a>
   <a href="https://github.com/wojciehm/open-dahua-h5a/actions/workflows/validate.yaml"><img src="https://img.shields.io/github/actions/workflow/status/wojciehm/open-dahua-h5a/validate.yaml?branch=main&style=for-the-badge&logo=homeassistant&label=HACS%20%26%20Hassfest" alt="HACS & Hassfest Validation" /></a>
   <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge&logo=homeassistantcommunitystore" alt="HACS Default" /></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?style=for-the-badge&logo=homeassistant" alt="Home Assistant 2024.11+" /></a>

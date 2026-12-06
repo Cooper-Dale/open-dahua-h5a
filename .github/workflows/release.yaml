@@ -1,0 +1,35 @@
+name: Release Asset
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-zip:
+    name: Build & Attach dahua_h5a.zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Build dahua_h5a.zip
+        run: |
+          python3 -c '
+          from pathlib import Path
+          import zipfile
+          src = Path("custom_components/dahua_h5a")
+          with zipfile.ZipFile("dahua_h5a.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              for p in sorted(src.rglob("*")):
+                  if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+                      zf.write(p, p.relative_to(src))
+          '
+
+      - name: Upload dahua_h5a.zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" dahua_h5a.zip --clobber
