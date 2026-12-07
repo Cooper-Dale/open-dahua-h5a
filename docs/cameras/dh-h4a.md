@@ -94,6 +94,10 @@ in DMSS do not replace that backup automatically.
 The hardware test temporarily enabled all-day detection, received actual motion
 events and restored both full configuration tables exactly. The user also
 confirmed physical automatic tracking while tracking was enabled in DMSS.
+After deploying the integration, the Home Assistant mode select was tested
+through **Off**, the motion switch's **Forced on** outside the armed periods,
+and back to **Scheduled**. Camera readback confirmed each transition, and the
+mode and motion/human/pet switch states updated in Home Assistant.
 Separate human-event delivery and local control of automatic tracking remain
 unverified; the standard `SmartMotionDetect.SmartTrack` field is absent. The
 automatic-tracking switch is therefore unavailable in Home Assistant and the
