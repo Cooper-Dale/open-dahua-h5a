@@ -103,3 +103,20 @@ unverified; the standard `SmartMotionDetect.SmartTrack` field is absent. The
 automatic-tracking switch is therefore unavailable in Home Assistant and the
 client refuses to insert that missing field. Use DMSS to change tracking until
 a working local command has been identified and verified.
+
+Further investigation on the same firmware did not establish a local tracking
+control. A direct IP entry in DMSS did not expose the tracking option. A
+camera-only capture during an on/off/on test contained local PTCP media and
+capability queries plus encrypted cloud traffic, but no local tracking write.
+Static inspection of DMSS Android 2.6.20 identified DMS `GetSmartTrack` and
+`SetSmartTrack` requests using `GET` / `POST /device/{deviceId}/smart-track` and
+an integer `Enable` value. No DMSS account credentials or cloud calls were used
+by this integration.
+
+Read-only probes of `devIntelliTracker.listMethod` and
+`devIntelliTracker.factory.instance` returned `InterfaceNotFound`.
+`IntelliTrackScene` and `LeSmartTrack` configuration reads also failed with an
+explicit channel 0. Reading the discovered `smart-track` URI through local
+HTTP port 8086 returned HTTP 500 after Digest authentication. These results
+do not prove that no local command exists; they leave standalone local
+tracking control unverified. No tracking writes were made during these probes.
